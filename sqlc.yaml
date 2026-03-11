@@ -1,0 +1,40 @@
+version: "2"
+
+sql:
+  - schema: "internal/auth/migrations"
+    queries: "internal/auth/queries.sql"
+    engine: &engine_default "postgresql"
+    gen:
+      go:
+        <<: &gen_defaults
+          package: "db"
+          sql_package: "pgx/v5"
+          emit_json_tags: true
+          emit_prepared_queries: false
+          emit_interface: true
+          emit_exact_table_names: false
+        out: "internal/auth/db"
+
+  - schema: "internal/links/migrations"
+    queries: "internal/links/queries.sql"
+    engine: *engine_default
+    gen:
+      go:
+        <<: *gen_defaults
+        out: "internal/links/db"
+
+  - schema: "internal/tags/migrations"
+    queries: "internal/tags/queries.sql"
+    engine: *engine_default
+    gen:
+      go:
+        <<: *gen_defaults
+        out: "internal/tags/db"
+
+  - schema: "internal/scrapbook/migrations"
+    queries: "internal/scrapbook/queries.sql"
+    engine: *engine_default
+    gen:
+      go:
+        <<: *gen_defaults
+        out: "internal/scrapbook/db"
